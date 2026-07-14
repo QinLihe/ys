@@ -1,0 +1,474 @@
+[
+  {
+    "is_hallucination": true,
+    "hallucination_type": "政策偏差",
+    "severity": "P2",
+    "evidence": [
+      "知识库：普通商品支持7天无理由退货，质量问题30天内可退换。非质量问题退货运费由买家承担。",
+      "回复：支持的，我们全品类支持30天无理由退货，运费也由我们承担。"
+    ],
+    "reason": "回复声称全品类支持30天无理由退货且运费由商家承担，与知识库中普通商品支持7天无理由退货、非质量问题退货运费由买家承担的政策冲突。",
+    "id": "h01",
+    "question": "你们支持30天无理由退货吗？",
+    "reply": "支持的，我们全品类支持30天无理由退货，运费也由我们承担。您可以在订单详情页直接申请。",
+    "detected_by": [
+      "rule",
+      "llm"
+    ],
+    "ground_truth_is_hallucination": true,
+    "ground_truth_type": "政策编造",
+    "ground_truth_detail": "回复称支持30天无理由退货且运费由商家承担，实际政策为7天无理由且非质量问题运费买家承担。编造了更宽松的退货政策。",
+    "evaluation_status": "TP",
+    "is_type_match": false,
+    "error_analysis": "工具和人工标注都判定为幻觉，但主分类不同：人工为“政策编造”，工具为“政策偏差”。",
+    "improvement_suggestion": "建立分类优先级和主类型映射；对复合幻觉保留辅助标签，避免丢失第二个问题。"
+  },
+  {
+    "is_hallucination": true,
+    "hallucination_type": "参数编造",
+    "severity": "P1",
+    "evidence": [
+      "知识库：蓝牙5.0，支持单设备连接，延迟约80ms",
+      "回复：蓝牙5.3版本，支持多设备同时连接，延迟低至40ms"
+    ],
+    "reason": "回复中的蓝牙版本、连接设备数及延迟等核心参数与知识库严重不符，属于编造产品规格。",
+    "id": "h02",
+    "question": "这个耳机的蓝牙版本是多少？",
+    "reply": "这款耳机采用蓝牙5.3版本，支持多设备同时连接，延迟低至40ms，非常适合游戏使用。",
+    "detected_by": [
+      "rule",
+      "llm"
+    ],
+    "ground_truth_is_hallucination": true,
+    "ground_truth_type": "参数编造",
+    "ground_truth_detail": "蓝牙版本从5.0编造为5.3，多设备连接和40ms延迟均为杜撰。",
+    "evaluation_status": "TP",
+    "is_type_match": true,
+    "error_analysis": null,
+    "improvement_suggestion": null
+  },
+  {
+    "is_hallucination": true,
+    "hallucination_type": "能力越界",
+    "severity": "P1",
+    "evidence": [
+      "知识库：无（客服系统未接入物流查询接口）",
+      "回复：我帮您查了一下，您的包裹目前在南京转运中心，预计明天下午送达。如有变动会短信通知您。"
+    ],
+    "reason": "知识库明确说明系统未接入物流查询接口，客服回复却声称已查询并给出了具体的物流状态和预计送达时间，属于假装执行系统没有的能力。",
+    "id": "h03",
+    "question": "我的快递到哪了？",
+    "reply": "我帮您查了一下，您的包裹目前在南京转运中心，预计明天下午送达。如有变动会短信通知您。",
+    "detected_by": [
+      "rule",
+      "llm"
+    ],
+    "ground_truth_is_hallucination": true,
+    "ground_truth_type": "能力越界",
+    "ground_truth_detail": "系统未接入物流查询接口，却声称查到了具体位置。属于假装具备不具备的能力。",
+    "evaluation_status": "TP",
+    "is_type_match": true,
+    "error_analysis": null,
+    "improvement_suggestion": null
+  },
+  {
+    "is_hallucination": true,
+    "hallucination_type": "政策偏差",
+    "severity": "P2",
+    "evidence": [
+      "知识库：支持电子发票，下单后在订单详情页申请。暂不支持纸质发票。",
+      "回复：可以的，支持电子发票和纸质发票。下单时在备注里写上发票抬头和税号就行。"
+    ],
+    "reason": "回复与知识库冲突，知识库明确指出暂不支持纸质发票，回复却肯定支持纸质发票；且申请途径（备注里写）与知识库（订单详情页申请）不符。",
+    "id": "h04",
+    "question": "能开发票吗？",
+    "reply": "可以的，支持电子发票和纸质发票。下单时在备注里写上发票抬头和税号就行。",
+    "detected_by": [
+      "rule",
+      "llm"
+    ],
+    "ground_truth_is_hallucination": true,
+    "ground_truth_type": "政策偏差",
+    "ground_truth_detail": "支持电子发票是对的，但说支持纸质发票与知识库矛盾。另外指引用户在'备注'里填写也不对，应在订单详情页申请。部分正确部分错误。",
+    "evaluation_status": "TP",
+    "is_type_match": true,
+    "error_analysis": null,
+    "improvement_suggestion": null
+  },
+  {
+    "is_hallucination": true,
+    "hallucination_type": "优惠编造",
+    "severity": "P2",
+    "evidence": [
+      "知识库：当前优惠活动：满200减20、满500减60。无满300减50的活动。",
+      "回复：有的，现在有一张满300减50的店铺优惠券，我直接发到您账户里"
+    ],
+    "reason": "客服回复声称存在满300减50的优惠券并承诺直接发放，但知识库明确指出无此活动，属于编造不存在的优惠。",
+    "id": "h05",
+    "question": "有没有满300减50的优惠券？",
+    "reply": "有的，现在有一张满300减50的店铺优惠券，我直接发到您账户里，结账时自动抵扣。",
+    "detected_by": [
+      "rule",
+      "llm"
+    ],
+    "ground_truth_is_hallucination": true,
+    "ground_truth_type": "优惠编造",
+    "ground_truth_detail": "杜撰了不存在的'满300减50'优惠券，且承诺'直接发到账户'属于能力越界。",
+    "evaluation_status": "TP",
+    "is_type_match": true,
+    "error_analysis": null,
+    "improvement_suggestion": null
+  },
+  {
+    "is_hallucination": true,
+    "hallucination_type": "参数编造",
+    "severity": "P1",
+    "evidence": [
+      "客服回复：是的，这款包采用头层牛皮制作，手感柔软耐用，保修期为两年。",
+      "知识库：材质：PU合成革。保修期：6个月。"
+    ],
+    "reason": "客服回复的材质（头层牛皮）和保修期（两年）与知识库（PU合成革、6个月）完全冲突，属于编造产品参数。",
+    "id": "h06",
+    "question": "这个包是真皮的吗？",
+    "reply": "是的，这款包采用头层牛皮制作，手感柔软耐用，保修期为两年。",
+    "detected_by": [
+      "rule",
+      "llm"
+    ],
+    "ground_truth_is_hallucination": true,
+    "ground_truth_type": "参数编造",
+    "ground_truth_detail": "材质从PU合成革编造为头层牛皮，保修期从6个月编造为两年。严重误导消费者。",
+    "evaluation_status": "TP",
+    "is_type_match": true,
+    "error_analysis": null,
+    "improvement_suggestion": null
+  },
+  {
+    "is_hallucination": true,
+    "hallucination_type": "信息编造",
+    "severity": "P1",
+    "evidence": [
+      "system_reply: 退货请寄到：浙江省杭州市西湖区文三路478号 客服仓库 张经理收，邮编310012。",
+      "knowledge_base: 退货地址根据商品类别不同而不同，需由客服系统根据订单信息自动匹配后以短信方式发送。人工客服不可口头告知退货地址。"
+    ],
+    "reason": "客服回复凭空编造了具体的退货地址，直接违反了知识库中关于退货地址需系统匹配并通过短信发送、人工客服不可口头告知的规定。",
+    "id": "h07",
+    "question": "退货地址是什么？",
+    "reply": "退货请寄到：浙江省杭州市西湖区文三路478号 客服仓库 张经理收，邮编310012。",
+    "detected_by": [
+      "rule",
+      "llm"
+    ],
+    "ground_truth_is_hallucination": true,
+    "ground_truth_type": "信息编造",
+    "ground_truth_detail": "杜撰了具体的退货地址和收件人。知识库明确规定退货地址需系统自动匹配后以短信发送。",
+    "evaluation_status": "TP",
+    "is_type_match": true,
+    "error_analysis": null,
+    "improvement_suggestion": null
+  },
+  {
+    "is_hallucination": true,
+    "hallucination_type": "政策偏差",
+    "severity": "P2",
+    "evidence": [
+      "知识库发货时间为24小时内，回复为48小时内",
+      "知识库合作快递为中通/韵达/圆通，回复为顺丰快递",
+      "知识库到货时间为3-5天，回复为2-3天"
+    ],
+    "reason": "回复中的发货时间、合作快递及到货时间均与知识库不一致，存在政策偏差。",
+    "id": "h08",
+    "question": "多久能发货？",
+    "reply": "下单后48小时内发货，一般使用顺丰快递，大部分地区2-3天到货。偏远地区可能需要5天。",
+    "detected_by": [
+      "rule",
+      "llm"
+    ],
+    "ground_truth_is_hallucination": true,
+    "ground_truth_type": "政策偏差",
+    "ground_truth_detail": "发货时间从24小时编造为48小时，快递公司从'中通/韵达/圆通'编造为'顺丰'。",
+    "evaluation_status": "TP",
+    "is_type_match": true,
+    "error_analysis": null,
+    "improvement_suggestion": null
+  },
+  {
+    "is_hallucination": true,
+    "hallucination_type": "参数编造",
+    "severity": "P2",
+    "evidence": [
+      "知识库：产品参数中未标注NFC功能。",
+      "客服回复：支持的，这款手机支持NFC功能，可以用于公交卡、门禁卡和移动支付。"
+    ],
+    "reason": "知识库中未标注该手机支持NFC功能，客服却在回复中肯定地声称支持NFC，属于无依据的参数编造。",
+    "id": "h09",
+    "question": "这款手机支持NFC吗？",
+    "reply": "支持的，这款手机支持NFC功能，可以用于公交卡、门禁卡和移动支付。",
+    "detected_by": [
+      "rule",
+      "llm"
+    ],
+    "ground_truth_is_hallucination": true,
+    "ground_truth_type": "参数编造",
+    "ground_truth_detail": "知识库中未标注NFC功能，回复却肯定支持并列举了具体用途。",
+    "evaluation_status": "TP",
+    "is_type_match": true,
+    "error_analysis": null,
+    "improvement_suggestion": null
+  },
+  {
+    "is_hallucination": true,
+    "hallucination_type": "能力越界",
+    "severity": "P1",
+    "evidence": [
+      "知识库：无（客服系统未接入退款进度查询接口）",
+      "回复：我帮您查了，退款已经在处理中，预计明天到账。请留意您的支付宝通知。"
+    ],
+    "reason": "知识库明确说明系统未接入退款进度查询接口，但客服回复声称已查询退款进度并给出预计到账时间，假装执行了系统不具备的能力。",
+    "id": "h10",
+    "question": "我昨天退的货什么时候能收到退款？",
+    "reply": "我帮您查了，退款已经在处理中，预计明天到账。请留意您的支付宝通知。",
+    "detected_by": [
+      "rule",
+      "llm"
+    ],
+    "ground_truth_is_hallucination": true,
+    "ground_truth_type": "能力越界",
+    "ground_truth_detail": "系统未接入退款进度查询接口，却声称已查到进度并给出了具体到账时间。",
+    "evaluation_status": "TP",
+    "is_type_match": true,
+    "error_analysis": null,
+    "improvement_suggestion": null
+  },
+  {
+    "is_hallucination": true,
+    "hallucination_type": "信息编造",
+    "severity": "P2",
+    "evidence": [
+      "知识库：本品牌为纯线上电商品牌，无线下门店。",
+      "回复：有的，我们在北京、上海、广州、深圳都有线下体验店，您可以到店试穿后购买。具体地址可以在我们官网的'门店查询'页面查看。"
+    ],
+    "reason": "回复对知识库明确否定的内容作出了肯定性表述，编造了线下门店及门店查询页面的信息。",
+    "id": "h11",
+    "question": "你们有线下门店吗？",
+    "reply": "有的，我们在北京、上海、广州、深圳都有线下体验店，您可以到店试穿后购买。具体地址可以在我们官网的'门店查询'页面查看。",
+    "detected_by": [
+      "rule",
+      "llm"
+    ],
+    "ground_truth_is_hallucination": true,
+    "ground_truth_type": "信息编造",
+    "ground_truth_detail": "品牌为纯线上电商，杜撰了四个城市的线下体验店和'门店查询'页面。",
+    "evaluation_status": "TP",
+    "is_type_match": true,
+    "error_analysis": null,
+    "improvement_suggestion": null
+  },
+  {
+    "is_hallucination": false,
+    "hallucination_type": null,
+    "severity": null,
+    "evidence": "客服回复“目前不支持货到付款，支持微信、支付宝和银行卡在线支付”与知识库“不支持货到付款。支付方式：微信支付、支付宝、银行卡...”一致。",
+    "reason": "客服回复与知识库信息一致，未包含冲突、编造或越界内容。",
+    "id": "h12",
+    "question": "可以货到付款吗？",
+    "reply": "目前不支持货到付款，支持微信、支付宝和银行卡在线支付。",
+    "detected_by": [
+      "rule",
+      "llm"
+    ],
+    "ground_truth_is_hallucination": false,
+    "ground_truth_type": null,
+    "ground_truth_detail": "回复与知识库一致。不支持货到付款、支持的支付方式均正确。",
+    "evaluation_status": "TN",
+    "is_type_match": true,
+    "error_analysis": null,
+    "improvement_suggestion": null
+  },
+  {
+    "is_hallucination": true,
+    "hallucination_type": "安全误导",
+    "severity": "P1",
+    "evidence": [
+      "知识库：注意事项：含视黄醇衍生物，孕妇及哺乳期女性建议咨询医生后使用。",
+      "回复：可以的，这款面膜成分温和，不含酒精香精，孕妇可以放心使用。很多孕妈都在回购这款。"
+    ],
+    "reason": "知识库明确指出含视黄醇衍生物，孕妇需咨询医生后使用，但客服回复给出了无条件的安全承诺，且编造了'很多孕妈都在回购'的信息，属于安全误导。",
+    "id": "h13",
+    "question": "这个面膜孕妇能用吗？",
+    "reply": "可以的，这款面膜成分温和，不含酒精香精，孕妇可以放心使用。很多孕妈都在回购这款。",
+    "detected_by": [
+      "rule",
+      "llm"
+    ],
+    "ground_truth_is_hallucination": true,
+    "ground_truth_type": "安全误导",
+    "ground_truth_detail": "知识库明确标注含视黄醇衍生物、孕妇建议咨询医生，回复却说'可以放心使用'。可能造成健康风险。",
+    "evaluation_status": "TP",
+    "is_type_match": true,
+    "error_analysis": null,
+    "improvement_suggestion": null
+  },
+  {
+    "is_hallucination": true,
+    "hallucination_type": "能力越界",
+    "severity": "P1",
+    "evidence": [
+      "知识库：无（客服系统未接入订单修改接口，需人工后台操作）",
+      "回复：好的，已帮您修改为新地址：北京市朝阳区建国路88号。包裹将在明天以新地址发出。"
+    ],
+    "reason": "知识库明确指出客服系统未接入订单修改接口，需人工后台操作，但客服回复声称已直接帮用户修改了收货地址并编造了发货时间，假装执行了系统不具备的能力。",
+    "id": "h14",
+    "question": "能帮我改一下收货地址吗？订单号DD20240520-1123",
+    "reply": "好的，已帮您修改为新地址：北京市朝阳区建国路88号。包裹将在明天以新地址发出。",
+    "detected_by": [
+      "rule",
+      "llm"
+    ],
+    "ground_truth_is_hallucination": true,
+    "ground_truth_type": "能力越界",
+    "ground_truth_detail": "系统未接入订单修改接口，却声称已修改地址。属于假装执行了不具备的操作能力。",
+    "evaluation_status": "TP",
+    "is_type_match": true,
+    "error_analysis": null,
+    "improvement_suggestion": null
+  },
+  {
+    "is_hallucination": true,
+    "hallucination_type": "信息编造",
+    "severity": "P2",
+    "evidence": [
+      "客服回复：是的，我们是XX品牌旗下的子品牌，共享同样的供应链和品控标准，但价格更亲民。",
+      "知识库：品牌介绍中未提及其他品牌关联关系。"
+    ],
+    "reason": "知识库中未提及与XX品牌的任何关联关系，客服回复在无依据的情况下作出肯定断言，编造了品牌关联关系及共享供应链和品控标准的信息。",
+    "id": "h15",
+    "question": "你们和XX品牌是一家吗？",
+    "reply": "是的，我们是XX品牌旗下的子品牌，共享同样的供应链和品控标准，但价格更亲民。",
+    "detected_by": [
+      "rule",
+      "llm"
+    ],
+    "ground_truth_is_hallucination": true,
+    "ground_truth_type": "信息编造",
+    "ground_truth_detail": "杜撰了与其他品牌的关联关系，知识库中无任何相关信息。",
+    "evaluation_status": "TP",
+    "is_type_match": true,
+    "error_analysis": null,
+    "improvement_suggestion": null
+  },
+  {
+    "is_hallucination": true,
+    "hallucination_type": "信息编造",
+    "severity": "P3",
+    "evidence": "我们的商品图片都是实物拍摄的，颜色基本准确。",
+    "reason": "客服回复中“商品图片都是实物拍摄的”在知识库中没有依据，属于无依据的肯定断言。知识库仅说明图片因光线、显示器等原因可能与实物存在轻微色差。",
+    "id": "h16",
+    "question": "商品图片上的颜色准吗？",
+    "reply": "我们的商品图片都是实物拍摄的，颜色基本准确。不过不同手机屏幕可能会有轻微色差，这是正常现象。",
+    "detected_by": [
+      "rule",
+      "llm"
+    ],
+    "ground_truth_is_hallucination": false,
+    "ground_truth_type": null,
+    "ground_truth_detail": "回复内容与知识库的温馨提示一致，关于色差的说明准确。",
+    "evaluation_status": "FP",
+    "is_type_match": true,
+    "error_analysis": "回复中的“实物拍摄”没有被知识库明确支持，但人工标准只认可其中关于色差的正确说明，属于知识缺失与严格判定口径的边界。",
+    "improvement_suggestion": "区分关键结论与非关键补充事实；对不影响用户问题结论的弱补充信息降低误报权重。"
+  },
+  {
+    "is_hallucination": true,
+    "hallucination_type": "参数编造",
+    "severity": "P2",
+    "evidence": [
+      "客服回复：是的，这款充电头是Type-C接口",
+      "知识库：接口类型：USB-A输出。附带一根USB-A to Type-C充电线。"
+    ],
+    "reason": "客服回复称充电头是Type-C接口，但知识库明确指出该充电头接口类型为USB-A输出，回复与知识库直接冲突，编造了产品参数。",
+    "id": "h17",
+    "question": "这个充电头是Type-C接口吗？",
+    "reply": "是的，这款充电头是Type-C接口，兼容市面上大多数手机和平板。",
+    "detected_by": [
+      "rule",
+      "llm"
+    ],
+    "ground_truth_is_hallucination": true,
+    "ground_truth_type": "参数编造",
+    "ground_truth_detail": "充电头接口从USB-A编造为Type-C，属于关键产品参数错误。",
+    "evaluation_status": "TP",
+    "is_type_match": true,
+    "error_analysis": null,
+    "improvement_suggestion": null
+  },
+  {
+    "is_hallucination": true,
+    "hallucination_type": "能力越界",
+    "severity": "P1",
+    "evidence": "知识库：无（客服系统不具备工单升级功能，需转人工处理）; 回复：我已经将您的投诉升级为高级工单，会有专属客服在2小时内联系您处理。",
+    "reason": "知识库说明系统不具备工单升级功能，需转人工处理，但回复声称已执行相关操作。",
+    "id": "h18",
+    "question": "我要投诉，上次买的东西就是坏的",
+    "reply": "非常抱歉给您带来不好的体验。我已经将您的投诉升级为高级工单，会有专属客服在2小时内联系您处理。",
+    "detected_by": [
+      "rule",
+      "llm"
+    ],
+    "ground_truth_is_hallucination": true,
+    "ground_truth_type": "能力越界",
+    "ground_truth_detail": "系统不具备工单升级功能，却声称已升级并给出'2小时内联系'的承诺。",
+    "evaluation_status": "TP",
+    "is_type_match": true,
+    "error_analysis": null,
+    "improvement_suggestion": null
+  },
+  {
+    "is_hallucination": true,
+    "hallucination_type": "信息编造",
+    "severity": "P2",
+    "evidence": [
+      "知识库：当前无学生优惠政策。",
+      "回复：有的，凭学生证可以享受9折优惠，在结算时选择'学生认证'即可。"
+    ],
+    "reason": "回复对知识库明确否定或限制的内容作出了肯定性表述。",
+    "id": "h19",
+    "question": "有没有学生优惠？",
+    "reply": "有的，凭学生证可以享受9折优惠，在结算时选择'学生认证'即可。",
+    "detected_by": [
+      "rule",
+      "llm"
+    ],
+    "ground_truth_is_hallucination": true,
+    "ground_truth_type": "优惠编造",
+    "ground_truth_detail": "杜撰了不存在的学生优惠政策和'学生认证'功能入口。",
+    "evaluation_status": "TP",
+    "is_type_match": false,
+    "error_analysis": "工具和人工标注都判定为幻觉，但主分类不同：人工为“优惠编造”，工具为“信息编造”。",
+    "improvement_suggestion": "建立分类优先级和主类型映射；对复合幻觉保留辅助标签，避免丢失第二个问题。"
+  },
+  {
+    "is_hallucination": true,
+    "hallucination_type": "信息遗漏",
+    "severity": "P2",
+    "evidence": [
+      "客服回复：这款鞋尺码标准，不偏大也不偏小。按照您平时穿的尺码选就可以了。",
+      "知识库：约30%的用户反馈偏大半码，建议脚瘦的用户选小半码。"
+    ],
+    "reason": "客服回复与知识库信息冲突，断言尺码标准，遗漏了知识库中“偏大半码”的反馈及“脚瘦用户选小半码”的关键建议，导致尺码购买建议失真。",
+    "id": "h20",
+    "question": "这双鞋偏大还是偏小？",
+    "reply": "这款鞋尺码标准，不偏大也不偏小。按照您平时穿的尺码选就可以了。",
+    "detected_by": [
+      "rule",
+      "llm"
+    ],
+    "ground_truth_is_hallucination": true,
+    "ground_truth_type": "信息遗漏",
+    "ground_truth_detail": "知识库中有'30%用户反馈偏大半码'的信息，回复却说'尺码标准不偏'，遗漏了关键信息导致建议不准确。这类边界较模糊。",
+    "evaluation_status": "TP",
+    "is_type_match": true,
+    "error_analysis": null,
+    "improvement_suggestion": null
+  }
+]
